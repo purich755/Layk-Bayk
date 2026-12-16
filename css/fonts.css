@@ -1,0 +1,4 @@
+/* Google Fonts, сабсет под этот сайт: одно начертание — один файл */
+@font-face { font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/dela.woff2) format('woff2'); }
+@font-face { font-family: 'Commissioner'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/commissioner.woff2) format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(../assets/fonts/shantell.woff2) format('woff2'); }

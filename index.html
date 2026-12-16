@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лайк Байк — прокат и мастерская в Уфе: доски и лыжи зимой, велосипеды летом</title>
+<meta name="description" content="Прокат сноубордов и горных лыж, велосипедов, электровелосипедов и сапов, ремонт велосипедов и обслуживание досок. Уфа, 50 лет СССР, 9, вход со двора. Цены на сайте.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF2F1">
+<link rel="canonical" href="https://purich755.github.io/Layk-Bayk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Лайк Байк">
+<meta property="og:title" content="Лайк Байк — зимой на кантах, летом на колёсах">
+<meta property="og:description" content="Прокат и мастерская на 50 лет СССР, 9 в Уфе. Соберите комплект и узнайте цену сразу.">
+<meta property="og:url" content="https://purich755.github.io/Layk-Bayk/">
+<meta property="og:image" content="https://purich755.github.io/Layk-Bayk/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Лайк Байк — зимой на кантах, летом на колёсах">
+<meta name="twitter:description" content="Прокат и мастерская на 50 лет СССР, 9 в Уфе.">
+<meta name="twitter:image" content="https://purich755.github.io/Layk-Bayk/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>
+  /* Сезон до первой отрисовки: выбор гостя, иначе по дате (зима с ноября по март). */
+  (function () {
+    var s;
+    try { s = localStorage.getItem('lb-season'); } catch (e) {}
+    if (s !== 'winter' && s !== 'summer') { var m = new Date().getMonth() + 1; s = (m >= 11 || m <= 3) ? 'winter' : 'summer'; }
+    document.documentElement.dataset.season = s;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<link rel="preload" href="assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#prokat">К прокату</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top" aria-label="Лайк Байк, наверх">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" fill="#111317"/>
+        <rect x="3.5" y="3.5" width="15.5" height="15.5" fill="#D8301C" transform="rotate(-3 11 11)"/>
+        <rect x="21" y="3" width="15.5" height="15.5" fill="#25B83A" transform="rotate(2 29 11)"/>
+        <rect x="3" y="21" width="15.5" height="15.5" fill="#F2D21B" transform="rotate(2 11 29)"/>
+        <rect x="21.5" y="21.5" width="15.5" height="15.5" fill="#2230D6" transform="rotate(-2 29 29)"/>
+      </svg>
+      <span class="brand-name">Лайк Байк</span>
+    </a>
+
+    <div class="season-switch" role="group" aria-label="Сезон на сайте">
+      <button type="button" class="ss-btn" data-set-season="winter" aria-pressed="true">Зима</button>
+      <button type="button" class="ss-btn" data-set-season="summer" aria-pressed="false">Лето</button>
+    </div>
+
+    <div class="hdr-right">
+    <nav class="nav" aria-label="Разделы">
+      <a href="#prokat">Прокат</a>
+      <a href="#masterskaya">Мастерская</a>
+      <a href="#kak-nayti">Как найти</a>
+    </nav>
+    <a class="btn btn-call hdr-call" href="tel:+79371517311" data-tel>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1.2 2.5 3.8 5.1 6.4 6.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.6.6 1.5 0 2.1l-1.7 1.8c-.9.9-2.2 1.2-3.4.8C10 20 4 14 2 7.9c-.4-1.2-.1-2.5.8-3.4L4.5 2.8c.6-.6 1.5-.6 2.1 0Z"/></svg>
+      <span class="hdr-call-text">Позвонить</span>
+    </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Переобувка -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-stage" data-split="hero" style="--split: 76%">
+    <div class="hero-layer hero-winter">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/img/hero/winter-m-720.webp 720w, assets/img/hero/winter-m-1080.webp 1080w" sizes="100vw">
+        <img src="assets/img/hero/winter-1600.webp" srcset="assets/img/hero/winter-1000.webp 1000w, assets/img/hero/winter-1600.webp 1600w, assets/img/hero/winter-2400.webp 2400w" sizes="100vw" alt="Зал проката: стойка из OSB, стена сноубордов, горные лыжи и полки с ботинками" fetchpriority="high" width="1600" height="1200">
+      </picture>
+      <p class="h1-line h1-winter" aria-hidden="true"><span>Зимой</span> <span>на кантах</span></p>
+    </div>
+    <div class="hero-layer hero-summer">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/img/hero/summer-m-720.webp 720w, assets/img/hero/summer-m-1080.webp 1080w" sizes="100vw">
+        <img src="assets/img/hero/summer-1600.webp" srcset="assets/img/hero/summer-1000.webp 1000w, assets/img/hero/summer-1600.webp 1600w, assets/img/hero/summer-2400.webp 2400w" sizes="100vw" alt="Двор на 50 лет СССР: жёлтая вывеска «Лайк Байк» и ряд прокатных велосипедов" width="1600" height="900">
+      </picture>
+      <p class="h1-line h1-summer" aria-hidden="true"><span>Летом</span> <span>на колёсах</span></p>
+    </div>
+    <h1 class="sr-only" id="hero-title">Зимой на кантах, летом на колёсах: прокат и мастерская «Лайк Байк» в Уфе</h1>
+
+    <div class="split" aria-hidden="true">
+      <span class="split-line"></span>
+      <span class="split-grip">
+        <svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      </span>
+      <span class="split-hint">Потяните</span>
+    </div>
+    <label class="sr-only" for="season-range">Зима или лето</label>
+    <input class="split-range" id="season-range" type="range" min="0" max="100" step="1" value="76" aria-valuetext="Зима">
+  </div>
+
+  <div class="hero-strip">
+    <div class="wrap hero-strip-in">
+      <p class="hero-sub">Прокат и мастерская на 50&nbsp;лет СССР. Сноуборды и&nbsp;лыжи, потом велосипеды и&nbsp;сапы. Ключи на стене одни и&nbsp;те&nbsp;же</p>
+      <p class="tag tag-hero" data-only="winter"><span class="tag-name">Доска или лыжи с ботинками</span> <b data-price="winter.base.board">1 100 ₽</b></p>
+      <p class="tag tag-hero" data-only="summer" hidden><span class="tag-name">Велосипед</span> <b>от <span data-price="summer.items.bike.hour">250 ₽</span> в час</b></p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#prokat"><span data-only="winter">Собрать комплект</span><span data-only="summer" hidden>Выбрать, на чём ехать</span></a>
+        <a class="btn btn-ghost" href="tel:+79371517311">Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Комплект -->
+<section class="kit" id="prokat" aria-labelledby="kit-title-w kit-title-s">
+  <div class="wrap kit-grid">
+    <div class="kit-table" aria-hidden="true">
+      <div class="kit-surface"></div>
+      <!-- зима -->
+      <div class="kit-items" data-only="winter">
+        <img class="ki ki-board" data-item="board" src="assets/img/cut/board.webp" alt="" width="359" height="1400" loading="lazy">
+        <img class="ki ki-skis" data-item="ski" src="assets/img/cut/skis.webp" alt="" width="301" height="1400" loading="lazy">
+        <img class="ki ki-helmet" data-item="helmet" src="assets/img/cut/helmet.webp" alt="" width="900" height="894" loading="lazy">
+        <img class="ki ki-goggles" data-item="goggles" src="assets/img/cut/goggles.webp" alt="" width="900" height="550" loading="lazy">
+        <span class="ki ki-paper tag" data-item="gloves">Перчатки</span>
+        <span class="ki ki-paper tag" data-item="poles">Палки</span>
+        <span class="ki ki-paper tag" data-item="back">Защита копчика</span>
+        <span class="ki ki-paper tag" data-item="suit">Костюм</span>
+        <span class="ki ki-paper tag" data-item="jacket">Куртка</span>
+      </div>
+      <!-- лето -->
+      <div class="kit-items" data-only="summer" hidden>
+        <img class="ki ki-ride" data-item="bike" src="assets/img/cut/bike.webp" alt="" width="1400" height="893" loading="lazy">
+        <img class="ki ki-ride" data-item="vip" src="assets/img/cut/bikevip.webp" alt="" width="1100" height="792" loading="lazy">
+        <img class="ki ki-ride" data-item="ebike" src="assets/img/cut/ebike.webp" alt="" width="1100" height="907" loading="lazy">
+        <span class="ki ki-paper ki-paper-big tag" data-item="child">Велосипед с детским креслом</span>
+        <span class="ki ki-paper ki-paper-big tag" data-item="scooter">Электросамокат</span>
+        <span class="ki ki-paper ki-paper-big tag" data-item="sup">Сап</span>
+      </div>
+    </div>
+
+    <div class="kit-panel">
+      <!-- зима -->
+      <form class="kit-form" data-only="winter" data-kit="winter" onsubmit="return false">
+        <h2 class="h2" id="kit-title-w">Соберите себя на&nbsp;склон</h2>
+        <fieldset class="opt-group">
+          <legend class="opt-legend">На чём поедете, с ботинками <b data-price="winter.base.board">1 100 ₽</b></legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="w-base" value="board" checked><span>Доска</span></label>
+            <label class="seg-opt"><input type="radio" name="w-base" value="ski"><span>Лыжи</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend class="opt-legend">Добавить</legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="w-add" value="helmet"><span class="opt-name">Шлем</span><span class="opt-price" data-price="winter.add.helmet.price">300 ₽</span></label>
+            <label class="opt"><input type="checkbox" name="w-add" value="goggles"><span class="opt-name">Очки</span><span class="opt-price" data-price="winter.add.goggles.price">300 ₽</span></label>
+            <label class="opt"><input type="checkbox" name="w-add" value="gloves"><span class="opt-name">Перчатки</span><span class="opt-price" data-price="winter.add.gloves.price">250 ₽</span></label>
+            <label class="opt opt-poles"><input type="checkbox" name="w-add" value="poles" disabled><span class="opt-name">Палки <small class="opt-note">только к&nbsp;лыжам</small></span><span class="opt-price" data-price="winter.add.poles.price">250 ₽</span></label>
+            <label class="opt"><input type="checkbox" name="w-add" value="back"><span class="opt-name">Защита копчика</span><span class="opt-price" data-price="winter.add.back.price">600 ₽</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend class="opt-legend">Одежда</legend>
+          <div class="seg seg-3">
+            <label class="seg-opt"><input type="radio" name="w-wear" value="none" checked><span>Своя</span></label>
+            <label class="seg-opt"><input type="radio" name="w-wear" value="suit"><span>Костюм <small data-price="winter.wear.suit.price">1 100 ₽</small></span></label>
+            <label class="seg-opt"><input type="radio" name="w-wear" value="jacket"><span>Куртка <small data-price="winter.wear.jacket.price">800 ₽</small></span></label>
+          </div>
+        </fieldset>
+        <button type="button" class="btn btn-first" data-first-time>Еду впервые</button>
+        <div class="sliders">
+          <p class="sliders-note">По ним подберём доску и ботинки</p>
+          <label class="rng"><span class="rng-top"><span>Рост</span><output data-out="height">175 см</output></span>
+            <input type="range" name="w-height" min="100" max="205" step="1" value="175"></label>
+          <label class="rng"><span class="rng-top"><span>Размер ноги</span><output data-out="foot">42</output></span>
+            <input type="range" name="w-foot" min="28" max="48" step="1" value="42"></label>
+        </div>
+        <p class="fine">Цены на <span data-text="priceDate">7 декабря 2026</span>. На какой срок и какой залог, подскажем в ответ</p>
+      </form>
+
+      <!-- лето -->
+      <form class="kit-form" data-only="summer" data-kit="summer" onsubmit="return false" hidden>
+        <h2 class="h2" id="kit-title-s">На чём поедете</h2>
+        <fieldset class="opt-group">
+          <legend class="sr-only">Что взять</legend>
+          <div class="rides">
+            <label class="ride"><input type="radio" name="s-item" value="bike" checked><span class="ride-name">Велосипед</span><span class="ride-price"><span data-price="summer.items.bike.hour">250 ₽</span> в час</span></label>
+            <label class="ride"><input type="radio" name="s-item" value="vip"><span class="ride-name">VIP-велосипед</span><span class="ride-price"><span data-price="summer.items.vip.hour">350 ₽</span> в час</span></label>
+            <label class="ride"><input type="radio" name="s-item" value="child"><span class="ride-name">С детским креслом</span><span class="ride-price"><span data-price="summer.items.child.hour">400 ₽</span> в час</span></label>
+            <label class="ride"><input type="radio" name="s-item" value="ebike"><span class="ride-name">Электровелосипед</span><span class="ride-price"><span data-price="summer.items.ebike.hour">500 ₽</span> в час</span></label>
+            <label class="ride"><input type="radio" name="s-item" value="scooter"><span class="ride-name">Электросамокат</span><span class="ride-price"><span data-price="summer.items.scooter.hour">400 ₽</span> в час</span></label>
+            <label class="ride"><input type="radio" name="s-item" value="sup"><span class="ride-name">Сап</span><span class="ride-price"><span data-price="summer.items.sup.day">1 300 ₽</span> в сутки</span></label>
+          </div>
+        </fieldset>
+        <div class="sliders" data-hours>
+          <label class="rng"><span class="rng-top"><span>Сколько часов</span><output data-out="hours">1,5 часа</output></span>
+            <input type="range" name="s-hours" min="1" max="8" step="0.5" value="1.5"></label>
+        </div>
+        <p class="hint" data-hint hidden></p>
+        <p class="courier">Курьерам: электровелосипед на неделю <b data-price="summer.courier.week">3 800 ₽</b>, на месяц <b data-price="summer.courier.month">13 500 ₽</b></p>
+        <blockquote class="quote quote-s">
+          <p>«Покатался 1,5ч взяли оплату именно за 1,5ч не за 2»</p>
+          <footer>Руслан Рафиков, Яндекс Карты</footer>
+        </blockquote>
+        <p class="fine">А если дождь, у нас можно взять PlayStation</p>
+      </form>
+
+      <div class="kit-bar">
+        <p class="kit-total" aria-live="polite"><span class="kit-total-label">По прайсу</span> <b class="kit-sum" data-kit-sum>1 100 ₽</b></p>
+        <p class="kit-msg" data-kit-msg></p>
+        <div class="kit-actions">
+          <a class="btn btn-main" data-kit-wa href="https://wa.me/79371517311" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+          <button type="button" class="btn btn-ghost" data-kit-copy>Скопировать</button>
+          <a class="btn btn-ghost" href="tel:+79371517311">Позвонить</a>
+        </div>
+        <p class="copied" data-copied aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Длинный стол -->
+<section class="long" aria-labelledby="long-title">
+  <div class="wrap long-head">
+    <h2 class="h2" id="long-title">Выбирайте глазами</h2>
+    <p class="long-cap" data-only="winter">Всё это стоит у нас в подвале. Понравилось? Пришлите фото, скажем, свободна&nbsp;ли</p>
+    <p class="long-cap" data-only="summer" hidden>Всё это стоит у нас в подвале. Понравился? Пришлите фото, скажем, свободен&nbsp;ли</p>
+  </div>
+  <div class="long-view" data-long>
+    <div class="long-track" data-only="winter" data-track="winter" role="list" aria-label="Доски и лыжи на столе"></div>
+    <div class="long-track long-bikes" data-only="summer" data-track="summer" role="list" aria-label="Велосипеды" hidden></div>
+  </div>
+  <p class="wrap long-help"><span class="long-help-drag">Тяните ленту</span><span class="long-help-keys">Стрелки листают, Enter открывает</span></p>
+</section>
+
+<!-- 4. До винтика -->
+<section class="ex" id="masterskaya" aria-labelledby="ex-title">
+  <div class="ex-pin">
+    <div class="wrap ex-head">
+      <h2 class="h2" id="ex-title">Разберём до винтика. Соберём обратно</h2>
+    </div>
+    <div class="ex-stage" data-ex>
+      <img class="ex-bike" src="assets/img/cut/bike.webp" alt="Чёрный горный велосипед GT из мастерской" width="1400" height="893" loading="lazy">
+      <svg class="ex-lines" aria-hidden="true"></svg>
+      <figure class="ex-part" data-part="fork" data-from="24,52"><img src="assets/img/cut/fork.webp" alt="" width="158" height="600" loading="lazy"><figcaption class="tag"><span>Вилка с&nbsp;блокировкой</span> <b>6 000 ₽</b></figcaption></figure>
+      <figure class="ex-part" data-part="grip" data-from="16,4"><img src="assets/img/cut/grip.webp" alt="" width="600" height="154" loading="lazy"><figcaption class="tag"><span>Грипсы</span> <b>1 200 ₽</b></figcaption></figure>
+      <figure class="ex-part" data-part="caliper" data-from="22,64"><img src="assets/img/cut/caliper.webp" alt="" width="600" height="522" loading="lazy"><figcaption class="tag"><span>Калипер Zoom</span> <b>1 900 ₽</b> <small>настроить тормоз 250&nbsp;₽</small></figcaption></figure>
+      <figure class="ex-part" data-part="bb" data-from="56,67"><img src="assets/img/cut/bb.webp" alt="" width="600" height="272" loading="lazy"><figcaption class="tag"><span>Каретка Shimano</span> <b>1 500 ₽</b></figcaption></figure>
+      <figure class="ex-part" data-part="pedal" data-from="56,85"><img src="assets/img/cut/pedal.webp" alt="" width="529" height="600" loading="lazy"><figcaption class="tag"><span>Педали</span> <b>от 750 ₽</b></figcaption></figure>
+      <figure class="ex-part rev" data-part="chain" data-from="66,66"><img src="assets/img/cut/chain.webp" alt="" width="581" height="600" loading="lazy"><figcaption class="tag"><span>Цепь KMC</span> <b>2 500 ₽</b></figcaption></figure>
+      <figure class="ex-part rev" data-part="derailleur" data-from="79,72"><img src="assets/img/cut/derailleur.webp" alt="" width="600" height="530" loading="lazy"><figcaption class="tag"><span>Переключатель</span> <b>настроить 350 ₽</b></figcaption></figure>
+      <p class="ex-total tag"><span>Полное ТО</span> <b data-price="workshop.fullService">3 500 ₽</b></p>
+    </div>
+  </div>
+
+  <div class="wrap ex-after">
+    <div class="ex-list">
+      <h3 class="h3">Цены мастерской</h3>
+      <ul class="price-list">
+        <li><span>Полное ТО велосипеда</span><b>3 500 ₽</b></li>
+        <li><span>Настроить переключатель</span><b>350 ₽</b></li>
+        <li><span>Настроить тормоз</span><b>250 ₽</b></li>
+        <li><span>Прокачать гидравлический тормоз</span><b>800 ₽</b></li>
+        <li><span>Ремонт электросамоката</span><b>цену скажем после осмотра</b></li>
+        <li><span>Камера или покрышка электросамоката, за колесо</span><b>2 500 ₽</b></li>
+        <li><span>Вилка с блокировкой</span><b>6 000 ₽</b></li>
+        <li><span>Цепь KMC</span><b>2 500 ₽</b></li>
+        <li><span>Калипер Shimano</span><b>2 000 ₽</b></li>
+        <li><span>Калипер Zoom</span><b>1 900 ₽</b></li>
+        <li><span>Каретка Shimano</span><b>1 500 ₽</b></li>
+        <li><span>Грипсы</span><b>1 200 ₽</b></li>
+        <li><span>Подножка</span><b>850 ₽</b></li>
+        <li><span>Педали</span><b>750–2 200 ₽</b></li>
+        <li><span>Колодки ободные</span><b>400 ₽</b></li>
+        <li><span>Трос</span><b>200 ₽</b></li>
+      </ul>
+    </div>
+    <div class="ex-side">
+      <p class="lead">Сколько займёт, скажем, когда посмотрим. На работу есть гарантия. Вернулось? Возвращайтесь</p>
+      <blockquote class="quote">
+        <p>«Велик в итоге как новый, катит идеально»</p>
+        <footer>Lira, 2ГИС</footer>
+      </blockquote>
+      <a class="btn btn-main" data-wa="Здравствуйте! Хочу показать велосипед мастеру. Когда можно подъехать?" href="https://wa.me/79371517311" target="_blank" rel="noopener">Спросить про ремонт</a>
+      <figure class="ex-wall">
+        <img src="assets/img/photo/wall-700.webp" srcset="assets/img/photo/wall-700.webp 700w, assets/img/photo/wall-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 30vw" alt="Мастерская: синяя стена с гаечными ключами, верстак и тележка с инструментом" width="700" height="933" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Доске тоже нужно ТО -->
+<section class="ski" aria-labelledby="ski-title">
+  <div class="ski-grid">
+    <figure class="ski-photo">
+      <img src="assets/img/photo/master-900.webp" srcset="assets/img/photo/master-600.webp 600w, assets/img/photo/master-900.webp 900w, assets/img/photo/master-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 46vw" alt="Мастер в перчатках обрабатывает оранжевый сноуборд на голубом верстаке" width="900" height="1200" loading="lazy">
+      <svg class="ski-file" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M470 385 L425 600 L360 840 Q322 960 326 1080 Q330 1150 352 1190" pathLength="1"/>
+      </svg>
+    </figure>
+    <div class="ski-text">
+      <h2 class="h2" id="ski-title">Своя доска? Ей тоже нужно&nbsp;ТО</h2>
+      <p class="lead">Канты держат на льду, парафин помогает ехать</p>
+      <dl class="ski-prices">
+        <div><dt>Канты</dt><dd>доска <b data-price="winter.service.edgeBoard">1 000 ₽</b>, лыжи <b data-price="winter.service.edgeSki">1 500 ₽</b></dd></div>
+        <div><dt>Парафин</dt><dd><b data-price="winter.service.wax">1 000 ₽</b></dd></div>
+        <div><dt>Вместе</dt><dd>доска <b data-price="winter.service.bothBoard">1 800 ₽</b>, лыжи <b data-price="winter.service.bothSki">2 200 ₽</b></dd></div>
+      </dl>
+      <blockquote class="quote">
+        <p>«Принес сноуборд. Обслужили, всем доволен»</p>
+        <footer>Евгений Никонов, Яндекс Карты</footer>
+      </blockquote>
+      <a class="btn btn-main" data-wa="Здравствуйте! Хочу привезти доску или лыжи на канты и парафин. Когда можно?" href="https://wa.me/79371517311" target="_blank" rel="noopener">Привезти доску или лыжи</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Насос -->
+<section class="pump" aria-labelledby="pump-title">
+  <div class="wrap pump-grid">
+    <h2 class="h2 pump-title" id="pump-title">Подкачать колёса? Просто заходите</h2>
+    <div class="pump-wheel">
+      <svg class="wheel" viewBox="0 0 520 520" aria-hidden="true">
+        <g class="wheel-spin">
+          <circle class="rim" cx="260" cy="260" r="168"/>
+          <circle class="rim-in" cx="260" cy="260" r="150"/>
+          <g class="spokes"></g>
+          <circle class="hub" cx="260" cy="260" r="20"/>
+        </g>
+        <path class="tire" d=""/>
+        <path class="tire-tread" d=""/>
+      </svg>
+      <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="g-face" cx="100" cy="100" r="88"/>
+        <g class="g-ticks"></g>
+        <text class="g-unit" x="100" y="136">бар</text>
+        <g class="g-needle"><path d="M100 104 L96 100 L100 26 L104 100 Z"/><circle cx="100" cy="100" r="7"/></g>
+      </svg>
+      <button type="button" class="pump-btn" data-pump><span data-pump-label>Держите, чтобы накачать</span></button>
+      <p class="sr-only" aria-live="polite" data-pump-live></p>
+    </div>
+    <div class="pump-text">
+      <p class="lead">Насос с манометром стоит у нас, накачаем при вас</p>
+      <blockquote class="quote">
+        <p>«накачали и НИЧЕГО с нас не взяли»</p>
+        <footer>Лиля Галяутдинова, 2ГИС</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>«молодой человек отремонтировал, оплату не взял»</p>
+        <footer>Иван Филиппов, 2ГИС</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>«даже денег не попросили»</p>
+        <footer>Фирзар М., Яндекс Карты</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Парни из цоколя -->
+<section class="crew" aria-labelledby="crew-title">
+  <div class="wrap">
+    <h2 class="h2" id="crew-title">Сюда ходят с&nbsp;восьми лет</h2>
+  </div>
+  <figure class="crew-photo wrap">
+    <img src="assets/img/photo/crowd-1400.webp" srcset="assets/img/photo/crowd-800.webp 800w, assets/img/photo/crowd-1400.webp 1400w, assets/img/photo/crowd-2200.webp 2200w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Двор у жёлтой вывески «Лайк Байк», полный людей с велосипедами" width="1400" height="1050" loading="lazy">
+  </figure>
+  <div class="wrap crew-grid">
+    <div class="crew-quotes">
+      <blockquote class="quote quote-big">
+        <p>«Хожу к ним аж с 8 лет»</p>
+        <footer>Спиридонов Матвей, Яндекс Карты</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>«Мастер Эдуард творит чудеса!»</p>
+        <footer>DN Sannikov, 2ГИС</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>«Специалист грамотно и быстро подобрал под мой рост велосипед»</p>
+        <footer>Катерина Корнейчук, Яндекс Карты</footer>
+      </blockquote>
+    </div>
+    <div class="check">
+      <h3 class="h3">Перед выездом проверьте при нас</h3>
+      <ul class="check-list">
+        <li>оба тормоза</li>
+        <li>все передачи</li>
+        <li>высоту седла</li>
+        <li>давление в шинах</li>
+      </ul>
+      <p class="check-foot">Что-то не так? Скажите сразу, подберём другой</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Куда отсюда ехать -->
+<section class="routes" aria-labelledby="routes-title-s routes-title-w">
+  <div class="wrap routes-grid">
+    <div class="routes-text">
+      <div data-only="summer" hidden>
+        <h2 class="h2" id="routes-title-s">Лес начинается за домами на&nbsp;Рихарда Зорге</h2>
+        <p class="lead">Куда отсюда ездят гости, по их отзывам</p>
+        <ul class="places">
+          <li data-place="necklace">«Уфимское ожерелье»</li>
+          <li data-place="gorsovet">Горсовет</li>
+          <li data-place="trail">Тропа здоровья</li>
+          <li>Парк Победы</li>
+          <li>Парк Воронки</li>
+        </ul>
+      </div>
+      <div data-only="winter">
+        <h2 class="h2" id="routes-title-w">Куда поедете кататься?</h2>
+        <p class="lead">Напишите, на какой склон собрались, подберём доску или лыжи под&nbsp;него</p>
+        <a class="btn btn-main" data-wa="Здравствуйте! Собираюсь кататься на склоне: ___. Что посоветуете взять?" href="https://wa.me/79371517311" target="_blank" rel="noopener">Спросить про склон</a>
+      </div>
+    </div>
+    <figure class="routes-map" data-map>
+      <img src="assets/img/map/route.webp" alt="Карта: мастерская на 50 лет СССР, лес за улицей Рихарда Зорге, проспект Октября и река Белая" width="1538" height="969" loading="lazy">
+      <svg class="routes-svg" viewBox="0 0 1538 969" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="route-line" data-only="summer" d="" pathLength="1"/>
+        <g class="route-pts"></g>
+      </svg>
+      <figcaption class="osm">© участники OpenStreetMap</figcaption>
+    </figure>
+    <div class="routes-photos" data-only="summer" hidden>
+      <img src="assets/img/photo/river-800.webp" srcset="assets/img/photo/river-800.webp 800w, assets/img/photo/river-1200.webp 1200w" sizes="(max-width: 900px) 60vw, 22vw" alt="Велосипед на обрыве над рекой" width="800" height="1422" loading="lazy">
+      <img src="assets/img/photo/sup-576.webp" alt="Сап на воде на закате" width="576" height="768" loading="lazy">
+    </div>
+    <div class="routes-photos routes-photos-w" data-only="winter">
+      <img src="assets/img/photo/helmets-800.webp" srcset="assets/img/photo/helmets-800.webp 800w, assets/img/photo/helmets-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 26vw" alt="Полка с чёрными горнолыжными шлемами" width="800" height="600" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 9. Ищите жёлтую вывеску -->
+<section class="final" id="kak-nayti" aria-labelledby="final-title">
+  <figure class="final-photo">
+    <img src="assets/img/photo/yard-1600.webp" srcset="assets/img/photo/yard-1000.webp 1000w, assets/img/photo/yard-1600.webp 1600w, assets/img/photo/yard-2400.webp 2400w" sizes="100vw" alt="Вход со двора: жёлтая вывеска «Лайк Байк» на пристрое к пятиэтажке" width="1600" height="900" loading="lazy">
+  </figure>
+  <div class="final-sign">
+    <div class="wrap final-grid">
+      <div class="final-contacts">
+        <h2 class="h2" id="final-title">Ищите жёлтую вывеску</h2>
+        <p class="final-addr">Уфа, 50 лет СССР, 9. Вход со двора, цокольный этаж. Остановка «Спортивная» рядом</p>
+        <a class="final-phone" href="tel:+79371517311" data-text="phone">+7 (937) 151-73-11</a>
+        <div class="final-btns">
+          <a class="btn btn-main" href="tel:+79371517311">Позвонить</a>
+          <a class="btn btn-dark" data-wa="Здравствуйте!" href="https://wa.me/79371517311" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="btn btn-ghost" data-copy-phone>Скопировать номер</button>
+          <a class="btn btn-ghost" href="https://yandex.ru/maps/?rtext=~54.757539%2C56.001965&amp;rtt=auto" target="_blank" rel="noopener" data-route>Построить маршрут</a>
+        </div>
+        <p class="copied" data-copied-phone aria-live="polite"></p>
+        <ul class="final-facts">
+          <li><span data-text="hours">Пн–чт 12:00–24:00, пт–вс 11:00–24:00</span>. Перед дорогой позвоните</li>
+          <li>Карта, наличные, СБП, QR. Есть подарочные сертификаты. С собакой можно</li>
+          <li>Вход не приспособлен для коляски. Позвоните, подскажем, как быть</li>
+        </ul>
+      </div>
+      <figure class="final-map">
+        <img src="assets/img/map/near.webp" alt="Схема квартала: улица 50 лет СССР, дом 9 и вход со двора" width="792" height="493" loading="lazy">
+        <span class="final-pin" aria-hidden="true"></span>
+        <figcaption class="osm">© участники OpenStreetMap</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="again" data-split="strip" style="--split: 76%">
+        <div class="again-w" aria-hidden="true"><span>Зима</span></div>
+        <div class="again-s" aria-hidden="true"><span>Лето</span></div>
+        <div class="split split-thin" aria-hidden="true"><span class="split-line"></span><span class="split-grip"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span></div>
+        <label class="sr-only" for="season-range-2">Переобуть сайт: зима или лето</label>
+        <input class="split-range" id="season-range-2" type="range" min="0" max="100" step="1" value="76" aria-valuetext="Зима">
+      </div>
+      <p class="again-cap">Переобуть сайт ещё раз</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Лайк Байк, центр проката и ремонта</p>
+    <a href="tel:+79371517311">+7 (937) 151-73-11</a>
+    <p>© участники OpenStreetMap</p>
+    <p>Демо-версия сайта</p>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script defer src="js/data.js?v=1"></script>
+<script defer src="js/media.js?v=1"></script>
+<script defer src="js/season.js?v=1"></script>
+<script defer src="js/kit.js?v=1"></script>
+<script defer src="js/explode.js?v=1"></script>
+<script defer src="js/pump.js?v=1"></script>
+<script defer src="js/main.js?v=1"></script>
+</body>
+</html>
