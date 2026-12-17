@@ -33,6 +33,14 @@
     if (on === was) return;
     on ? shown.add(el) : shown.delete(el);
     const rot = (el.dataset.rot ||= String(((Math.random() * 2 + 2) * (Math.random() < 0.5 ? -1 : 1)).toFixed(1)));
+    if (el.hasAttribute('data-ghost')) { // лежит на столе всегда, выбранное — в полный цвет
+      el.classList.toggle('on', on);
+      if (!window.gsap || reduce) return;
+      gsap.killTweensOf(el);
+      if (on) gsap.fromTo(el, { y: -22, scale: 1.1, rotation: +rot - 8 }, { y: 0, scale: 1, rotation: +rot, duration: 0.45, ease: 'back.out(2.2)' });
+      else gsap.to(el, { y: 0, scale: 1, rotation: 0, duration: 0.3, ease: 'power2.out' });
+      return;
+    }
     const ride = el.classList.contains('ki-ride') || el.classList.contains('ki-paper-big');
     const base = ride ? { xPercent: el.classList.contains('ki-paper-big') ? -50 : 0, yPercent: -50 } : {};
     if (!window.gsap || reduce) {
@@ -77,6 +85,7 @@
     place('board', st.base === 'board'); place('ski', st.base === 'ski');
     ['helmet', 'goggles', 'gloves', 'poles', 'back'].forEach((k) => place(k, st.add.includes(k)));
     place('suit', st.wear === 'suit'); place('jacket', st.wear === 'jacket');
+    $('.ki[data-item="poles"]').classList.toggle('na', st.base !== 'ski');
   }
 
   /* ---------- лето ---------- */
@@ -111,6 +120,20 @@
   }
   const render = () => (LBSeason.get() === 'winter' ? renderW() : renderS());
 
+  // вещь на столе можно взять рукой: тот же выбор, что в списке справа
+  const itemsW = $('.kit-items[data-only="winter"]');
+  if (itemsW) itemsW.addEventListener('click', (e) => {
+    const el = e.target.closest('.ki[data-ghost]'); if (!el) return;
+    const k = el.dataset.item;
+    if (k === 'suit' || k === 'jacket') {
+      const cur = $('input[name="w-wear"]:checked', formW).value;
+      $(`input[name="w-wear"][value="${cur === k ? 'none' : k}"]`, formW).checked = true;
+    } else {
+      const i = $(`input[name="w-add"][value="${k}"]`, formW); if (!i || i.disabled) return;
+      i.checked = !i.checked;
+    }
+    renderW();
+  });
   formW.addEventListener('input', renderW);
   formW.addEventListener('change', renderW);
   formS.addEventListener('input', renderS);

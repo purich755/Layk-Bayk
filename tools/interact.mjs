@@ -36,8 +36,9 @@ ok('нет горизонтального скролла', ow[0] <= ow[1], ow.jo
 ok('сезон по умолчанию — зима (из localStorage)', (await ev(() => document.documentElement.dataset.season)) === 'winter');
 const pageText = await ev(() => document.body.innerText);
 ok('на странице нет ⚠️, «уточнить», рейтингов', !/⚠|уточнить|рейтинг|★|звёзд/i.test(pageText));
-ok('шрифты загружены', await ev(async () => { await document.fonts.ready; return ['Dela Gothic One', 'Commissioner', 'Shantell Sans'].every((f) => document.fonts.check(`16px "${f}"`)); }));
-ok('₽ не набран Dela Gothic', await ev(() => [...document.querySelectorAll('.h2, .h1-line, .quote-big p')].every((e) => !e.textContent.includes('₽'))));
+ok('шрифты загружены', await ev(async () => { await document.fonts.ready; return ['900 16px "Sofia Sans Extra Condensed"', '16px "Sofia Sans"', '700 16px "Sofia Sans Condensed"'].every((f) => document.fonts.check(f)); }));
+ok('знак ₽ берётся из подставного шрифта', await ev(async () => { await document.fonts.load('16px "LB Rub"', '₽'); return document.fonts.check('16px "LB Rub"', '₽'); }));
+ok('бегущая строка цен заполнена из data.js', await ev(() => document.querySelectorAll('[data-ticker-track] .tk').length >= 8 && document.querySelector('[data-ticker-track]').textContent.replace(/\s/g, ' ').includes('1 100 ₽')));
 
 // граница сезонов: клавиатура
 if (!REDUCE) await page.waitForTimeout(1500);
@@ -91,6 +92,10 @@ ok('куртка вместо костюма: 3 000 ₽', (await sum()) === '3 0
 const wa = decodeURIComponent(await ev(() => document.querySelector('[data-kit-wa]').href));
 ok('сообщение собрано из выбранного', /лыжи с ботинками, шлем, очки, перчатки, палки, куртка\. По прайсу 3 000 ₽\. Рост 175, нога 42/.test(wa.replace(/ /g, ' ')), wa.slice(-120));
 await click('[data-kit-copy]'); await page.waitForTimeout(300);
+await ev(() => document.querySelector('.ki[data-item="helmet"]').click()); await page.waitForTimeout(300);
+ok('шлем со стола убран кликом: 2 700 ₽', (await sum()) === '2 700 ₽' && !(await ev(() => document.querySelector('input[value="helmet"]').checked)), await sum());
+await ev(() => document.querySelector('.ki[data-item="helmet"]').click()); await page.waitForTimeout(300);
+ok('и положен обратно: 3 000 ₽', (await sum()) === '3 000 ₽', await sum());
 ok('«Скопировать» сработал', (await ev(() => document.querySelector('[data-copied]').textContent)).length > 5);
 
 // длинный стол
@@ -146,6 +151,17 @@ ok('четыре отдельных нажатия накачали', (await ev(
 await page.mouse.click(pb.x + pb.width / 2, pb.y + pb.height / 2); await page.waitForTimeout(900);
 await page.focus('[data-pump]'); await page.keyboard.down('Space'); await page.waitForTimeout(2800); await page.keyboard.up('Space'); await page.waitForTimeout(300);
 ok('пробел удержанием накачал', (await ev(() => window.LBPump.p)) >= 0.99);
+
+// отзывы
+const shownRv = () => ev(() => [...document.querySelectorAll('.rv')].filter((r) => r.offsetParent).length);
+ok('отзывов на стене 14', (await shownRv()) === 14, await shownRv());
+await click('.chip[data-topic="zima"]'); await page.waitForTimeout(700);
+ok('фильтр «Зима» оставил 4', (await shownRv()) === 4 && (await ev(() => [...document.querySelectorAll('.rv')].filter((r) => r.offsetParent).every((r) => r.dataset.topic === 'zima'))), await shownRv());
+await click('.chip[data-topic="all"]'); await page.waitForTimeout(700);
+ok('«Все» вернул 14', (await shownRv()) === 14, await shownRv());
+ok('отзывы видны (не застряли прозрачными)', await ev(() => [...document.querySelectorAll('.rv')].every((r) => +getComputedStyle(r).opacity > 0.9)));
+for (let i = 1; i <= 4; i++) await click(`.check-list li:nth-child(${i}) button`);
+ok('чек-лист: все четыре отмечены, «Можно ехать»', await ev(() => !document.querySelector('[data-check-ok]').hidden));
 
 // ссылки
 ok('все tel: на +79371517311', await ev(() => [...document.querySelectorAll('a[href^="tel:"]')].every((a) => a.getAttribute('href') === 'tel:+79371517311')));

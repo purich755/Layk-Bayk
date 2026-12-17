@@ -245,6 +245,96 @@
     }), { threshold: 0.55 }).observe(file.closest('figure'));
   }
 
+  /* ---------- бегущая строка цен: всё из data.js ---------- */
+  const tkTrack = $('[data-ticker-track]');
+  const MARK = '<svg class="tk-mark" viewBox="0 0 10 10" aria-hidden="true"><rect width="4.6" height="4.6" fill="#D8301C"/><rect x="5.4" width="4.6" height="4.6" fill="#25B83A"/><rect y="5.4" width="4.6" height="4.6" fill="#F2D21B"/><rect x="5.4" y="5.4" width="4.6" height="4.6" fill="#2230D6"/></svg>';
+  const W = D.winter, S = D.summer;
+  const TK = {
+    winter: [['Доска или лыжи с ботинками', W.base.board], ['Шлем', W.add.helmet.price], ['Очки', W.add.goggles.price], ['Костюм', W.wear.suit.price],
+      ['Канты доски', W.service.edgeBoard], ['Парафин', W.service.wax], ['Полное ТО велосипеда', D.workshop.fullService]],
+    summer: [['Велосипед', S.items.bike.hour, 'в час'], ['VIP-велосипед', S.items.vip.hour, 'в час'], ['С детским креслом', S.items.child.hour, 'в час'],
+      ['Электровелосипед', S.items.ebike.hour, 'в час'], ['Сап', S.items.sup.day, 'в сутки'], ['Полное ТО велосипеда', D.workshop.fullService]],
+  };
+  let tkTween = null, tkW = 0;
+  function fillTicker() {
+    if (!tkTrack) return;
+    const one = TK[LBSeason.get()].map(([n, p, u]) => `<span class="tk">${n} <b>${D.rub(p)}</b>${u ? `<small>${u}</small>` : ''}${MARK}</span>`).join('');
+    tkTrack.innerHTML = one;
+    const w = tkTrack.scrollWidth || 1;
+    const set = one.repeat(Math.max(1, Math.ceil(innerWidth / w)));
+    tkTrack.innerHTML = set + set;
+    tkW = tkTrack.scrollWidth / 2;
+    if (tkTween) tkTween.kill();
+    if (!hasGsap || reduce) return;
+    gsap.set(tkTrack, { x: 0 });
+    tkTween = gsap.to(tkTrack, { x: -tkW, duration: tkW / 70, ease: 'none', repeat: -1 });
+  }
+  if (tkTrack) {
+    fillTicker();
+    LBSeason.on(fillTicker);
+    document.fonts && document.fonts.ready.then(fillTicker);
+    let lw = innerWidth;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - lw) > 40) { lw = innerWidth; fillTicker(); } });
+    // прокрутили быстрее — строка на миг ускоряется, потом успокаивается
+    if (hasGsap && !reduce) ScrollTrigger.create({
+      trigger: '[data-ticker]', start: 'top bottom', end: 'bottom top',
+      onToggle(self) { if (tkTween) self.isActive ? tkTween.play() : tkTween.pause(); },
+      onUpdate(self) {
+        if (!tkTween) return;
+        const k = 1 + Math.min(Math.abs(self.getVelocity()) / 350, 5);
+        gsap.to(tkTween, { timeScale: k, duration: 0.15, overwrite: true, onComplete: () => gsap.to(tkTween, { timeScale: 1, duration: 1.2, ease: 'power2.out' }) });
+      },
+    });
+  }
+
+  /* ---------- отзывы: фильтр, появление, колонки на разной скорости ---------- */
+  const chips = $$('.crew-filter .chip');
+  const cards = $$('.rv');
+  const wall = $('[data-wall]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const t = c.dataset.topic;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    const show = cards.filter((r) => t === 'all' || r.dataset.topic === t);
+    cards.forEach((r) => r.classList.toggle('is-off', !show.includes(r)));
+    if (wall) wall.scrollLeft = 0;
+    if (hasGsap && !reduce) gsap.fromTo(show, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' });
+  }));
+  if (hasGsap && !reduce && cards.length) {
+    gsap.set(cards, { autoAlpha: 0, y: 36 });
+    ScrollTrigger.batch(cards, {
+      start: 'top 94%', once: true,
+      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.07, ease: 'power3.out', overwrite: true, clearProps: 'transform' }),
+    });
+    const star = $('.crew-star');
+    if (star) gsap.fromTo(star, { y: 60, rotation: -2.5, autoAlpha: 0 }, { y: 0, rotation: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: star, start: 'top 92%', once: true } });
+    gsap.matchMedia().add('(min-width: 1100px)', () => {
+      [['1', -90], ['2', -40]].forEach(([c, y]) => {
+        const col = $(`.wall-col[data-col="${c}"]`);
+        if (col) gsap.fromTo(col, { y: 0 }, { y, ease: 'none', scrollTrigger: { trigger: wall, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    });
+  }
+
+  /* ---------- чек-лист перед выездом ---------- */
+  const check = $('[data-check]');
+  if (check) {
+    const bs = $$('.check-list button', check);
+    bs.forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      const all = bs.every((x) => x.getAttribute('aria-pressed') === 'true');
+      $('[data-check-ok]', check).hidden = !all;
+      $('[data-check-wait]', check).hidden = all;
+      if (on && hasGsap && !reduce) gsap.fromTo(b, { scale: 0.96 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', clearProps: 'transform' });
+    }));
+  }
+
+  /* ---------- заголовки въезжают снизу ---------- */
+  if (hasGsap && !reduce) {
+    const heads = $$('.long .h2, .ski .h2, .pump .h2, .crew .h2, .routes .h2, .final .h2');
+    heads.forEach((h) => gsap.fromTo(h, { yPercent: 28, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+  }
+
   /* ---------- лёгкий параллакс крупных фото ---------- */
   if (hasGsap && !reduce) {
     [['.crew-photo img', 6], ['.final-photo img', 8]].forEach(([sel, amt]) => {
@@ -261,7 +351,7 @@
     loaded = true;
     setTimeout(() => { wakeImages(LBSeason.get()); }, 300);
     // глубина первого экрана — после загрузки, чтобы не мешать первому кадру
-    const gl = document.createElement('script'); gl.src = 'js/hero-gl.js?v=1'; document.body.appendChild(gl);
+    const gl = document.createElement('script'); gl.src = 'js/hero-gl.js?v=2'; document.body.appendChild(gl);
     if (hasGsap) {
       ScrollTrigger.refresh();
       const hero = LBSeason.splits.find((s) => s.root.dataset.split === 'hero');

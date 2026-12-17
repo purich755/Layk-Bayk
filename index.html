@@ -34,10 +34,10 @@
     document.documentElement.classList.add('js');
   })();
 </script>
-<link rel="preload" href="assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="preload" href="assets/fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#prokat">К прокату</a>
@@ -119,22 +119,27 @@
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true" data-ticker>
+  <div class="ticker-track" data-ticker-track></div>
+</div>
+
 <!-- 2. Комплект -->
 <section class="kit" id="prokat" aria-labelledby="kit-title-w kit-title-s">
   <div class="wrap kit-grid">
     <div class="kit-table" aria-hidden="true">
       <div class="kit-surface"></div>
+      <p class="kit-hint" data-only="winter">Нажмите на вещь, добавим в комплект</p>
       <!-- зима -->
       <div class="kit-items" data-only="winter">
         <img class="ki ki-board" data-item="board" src="assets/img/cut/board.webp" alt="" width="359" height="1400" loading="lazy">
         <img class="ki ki-skis" data-item="ski" src="assets/img/cut/skis.webp" alt="" width="301" height="1400" loading="lazy">
-        <img class="ki ki-helmet" data-item="helmet" src="assets/img/cut/helmet.webp" alt="" width="900" height="894" loading="lazy">
-        <img class="ki ki-goggles" data-item="goggles" src="assets/img/cut/goggles.webp" alt="" width="900" height="550" loading="lazy">
-        <span class="ki ki-paper tag" data-item="gloves">Перчатки</span>
-        <span class="ki ki-paper tag" data-item="poles">Палки</span>
-        <span class="ki ki-paper tag" data-item="back">Защита копчика</span>
-        <span class="ki ki-paper tag" data-item="suit">Костюм</span>
-        <span class="ki ki-paper tag" data-item="jacket">Куртка</span>
+        <img class="ki ki-helmet" data-ghost data-item="helmet" src="assets/img/cut/helmet.webp" alt="" width="900" height="894" loading="lazy">
+        <img class="ki ki-goggles" data-ghost data-item="goggles" src="assets/img/cut/goggles.webp" alt="" width="900" height="550" loading="lazy">
+        <span class="ki ki-paper tag" data-ghost data-item="gloves">Перчатки <b data-price="winter.add.gloves.price"></b></span>
+        <span class="ki ki-paper tag" data-ghost data-item="poles">Палки <b data-price="winter.add.poles.price"></b></span>
+        <span class="ki ki-paper tag" data-ghost data-item="back">Защита копчика <b data-price="winter.add.back.price"></b></span>
+        <span class="ki ki-paper tag" data-ghost data-item="suit">Костюм <b data-price="winter.wear.suit.price"></b></span>
+        <span class="ki ki-paper tag" data-ghost data-item="jacket">Куртка <b data-price="winter.wear.jacket.price"></b></span>
       </div>
       <!-- лето -->
       <div class="kit-items" data-only="summer" hidden>
@@ -367,37 +372,115 @@
 </section>
 
 <!-- 7. Парни из цоколя -->
-<section class="crew" aria-labelledby="crew-title">
-  <div class="wrap">
-    <h2 class="h2" id="crew-title">Сюда ходят с&nbsp;восьми лет</h2>
-  </div>
-  <figure class="crew-photo wrap">
-    <img src="assets/img/photo/crowd-1400.webp" srcset="assets/img/photo/crowd-800.webp 800w, assets/img/photo/crowd-1400.webp 1400w, assets/img/photo/crowd-2200.webp 2200w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Двор у жёлтой вывески «Лайк Байк», полный людей с велосипедами" width="1400" height="1050" loading="lazy">
-  </figure>
-  <div class="wrap crew-grid">
-    <div class="crew-quotes">
-      <blockquote class="quote quote-big">
-        <p>«Хожу к ним аж с 8 лет»</p>
-        <footer>Спиридонов Матвей, Яндекс Карты</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>«Мастер Эдуард творит чудеса!»</p>
-        <footer>DN Sannikov, 2ГИС</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>«Специалист грамотно и быстро подобрал под мой рост велосипед»</p>
-        <footer>Катерина Корнейчук, Яндекс Карты</footer>
-      </blockquote>
+<section class="crew" id="otzyvy" aria-labelledby="crew-title">
+  <div class="wrap crew-head">
+    <h2 class="h2" id="crew-title">Сюда ходят <em>с&nbsp;восьми лет</em></h2>
+    <div class="crew-filter" role="group" aria-label="Какие отзывы показать">
+      <button type="button" class="chip" aria-pressed="true" data-topic="all">Все <span>14</span></button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="prokat">Прокат <span>5</span></button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="zima">Зима <span>4</span></button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="master">Мастерская <span>5</span></button>
     </div>
-    <div class="check">
+  </div>
+  <div class="crew-stage">
+    <figure class="crew-photo">
+      <img src="assets/img/photo/crowd-1400.webp" srcset="assets/img/photo/crowd-800.webp 800w, assets/img/photo/crowd-1400.webp 1400w, assets/img/photo/crowd-2200.webp 2200w" sizes="100vw" alt="Двор у жёлтой вывески «Лайк Байк», полный людей с велосипедами" width="1400" height="1050" loading="lazy">
+    </figure>
+    <figure class="crew-star">
+      <blockquote><p>«Хожу к ним аж с 8 лет (а сейчас уже студент, спасибо за детство, получается)»</p></blockquote>
+      <figcaption class="rv-who"><span class="rv-av" aria-hidden="true" style="--av: var(--av0)">СМ</span><span><b>Спиридонов Матвей</b><small>Яндекс Карты, июль 2026</small></span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p class="crew-note">Отзывы гостей с Яндекс Карт и 2ГИС, слово в слово</p>
+    <div class="wall" data-wall>
+    <div class="wall-col" data-col="0">
+      <figure class="rv" data-topic="prokat" style="--av: var(--av0)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">AO</span><span><b>Anuta O.</b><small>Яндекс Карты, июнь 2025</small></span></figcaption>
+        <blockquote><p>«Скоро будет 2 года как я беру велики у ребят! Это невероятный восторг!»</p></blockquote>
+        <span class="rv-topic">Прокат</span>
+      </figure>
+      <figure class="rv" data-topic="prokat" style="--av: var(--av3)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">НН</span><span><b>Николай Новаковский</b><small>Яндекс Карты, июнь 2024</small></span></figcaption>
+        <blockquote><p>«Удачное место, работают до полуночи. Взяли велики, проехали пол Уфы.»</p></blockquote>
+        <span class="rv-topic">Прокат</span>
+      </figure>
+      <figure class="rv" data-topic="prokat" style="--av: var(--av2)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">КК</span><span><b>Катерина Корнейчук</b><small>Яндекс Карты, май 2024</small></span></figcaption>
+        <blockquote><p>«Специалист грамотно и быстро подобрал под мой рост велосипед.»</p></blockquote>
+        <span class="rv-topic">Прокат</span>
+      </figure>
+      <figure class="rv" data-topic="prokat" style="--av: var(--av1)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">ИМ</span><span><b>Ильназ Минниахметов</b><small>Яндекс Карты, июль 2023</small></span></figcaption>
+        <blockquote><p>«Взяли велосипеды с супругой на сутки. Очень надёжные, цены хорошие. Весь город по кругу объехали без проблем.»</p></blockquote>
+        <span class="rv-topic">Прокат</span>
+      </figure>
+      <figure class="rv" data-topic="prokat" style="--av: var(--av0)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">Т</span><span><b>Тимур</b><small>Яндекс Карты, июнь 2025</small></span></figcaption>
+        <blockquote><p>«Работают в любую погоду до двенадцати ночи»</p></blockquote>
+        <span class="rv-topic">Прокат</span>
+      </figure>
+    </div>
+    <div class="wall-col" data-col="1">
+      <figure class="rv" data-topic="master" style="--av: var(--av1)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">РМ</span><span><b>Руслан Мухаметзянов</b><small>Яндекс Карты, май 2024</small></span></figcaption>
+        <blockquote><p>«Нужно было поменять бескамерную покрышку на колесе электросамоката. Обзвонил несколько сервисов, не хотели браться, либо просили большую сумму. В этом сервисе все сделали в течении нескольких часов, за небольшие деньги.»</p></blockquote>
+        <span class="rv-topic">Мастерская</span>
+      </figure>
+      <figure class="rv" data-topic="master" style="--av: var(--av0)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">АХ</span><span><b>Артур Хусаинов</b><small>Яндекс Карты, июнь 2024</small></span></figcaption>
+        <blockquote><p>«Сдал велик на ТО, обнаружили несколько серьезных проблем и решили их можно сказать за один день. После ТО велик просто летает.»</p></blockquote>
+        <span class="rv-topic">Мастерская</span>
+      </figure>
+      <figure class="rv" data-topic="master" style="--av: var(--av3)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">DS</span><span><b>DN Sannikov</b><small>2ГИС</small></span></figcaption>
+        <blockquote><p>«Мастер Эдуард творит чудеса!»</p></blockquote>
+        <span class="rv-topic">Мастерская</span>
+      </figure>
+      <figure class="rv" data-topic="master" style="--av: var(--av2)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">N</span><span><b>Neoqueffee</b><small>Яндекс Карты, сентябрь 2024</small></span></figcaption>
+        <blockquote><p>«Чинил свой велосипед и арендовал для курьерки их велосипед. Ремонт быстрый, качественный.»</p></blockquote>
+        <span class="rv-topic">Мастерская</span>
+      </figure>
+      <figure class="rv" data-topic="master" style="--av: var(--av1)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">СК</span><span><b>Семен К.</b><small>Яндекс Карты, июль 2024</small></span></figcaption>
+        <blockquote><p>«5 лет они мне помогают»</p></blockquote>
+        <span class="rv-topic">Мастерская</span>
+      </figure>
+    </div>
+    <div class="wall-col" data-col="2">
+      <figure class="rv" data-topic="zima" style="--av: var(--av2)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">АА</span><span><b>Азат Ахмадеев</b><small>Яндекс Карты, декабрь 2023</small></span></figcaption>
+        <blockquote><p>«Летом беру на прокат велосипед, а сейчас у ребят открылся прокат горных лыж/сноубордов.»</p></blockquote>
+        <span class="rv-topic">Зима</span>
+      </figure>
+      <figure class="rv" data-topic="zima" style="--av: var(--av1)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">ВХ</span><span><b>Вадим Хасанов</b><small>Яндекс Карты, декабрь 2023</small></span></figcaption>
+        <blockquote><p>«Обслуживал тут свой борд перед сезоном, сделали все на высшем уровне. На выходных ещё брали в аренду комплект горных лыж для друга.»</p></blockquote>
+        <span class="rv-topic">Зима</span>
+      </figure>
+      <figure class="rv" data-topic="zima" style="--av: var(--av0)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">АФ</span><span><b>Артем Ф.</b><small>Яндекс Карты, февраль 2025</small></span></figcaption>
+        <blockquote><p>«Ребята вежливые, помогут и соориентируют новичка. Брали несколько комплектов снаряжения на 5 дней.»</p></blockquote>
+        <span class="rv-topic">Зима</span>
+      </figure>
+      <figure class="rv" data-topic="zima" style="--av: var(--av3)">
+        <figcaption class="rv-who"><span class="rv-av" aria-hidden="true">СА</span><span><b>Салават Ахмеджанов</b><small>Яндекс Карты, декабрь 2023</small></span></figcaption>
+        <blockquote><p>«Классно что теперь вы работаете и зимой! Взял классный сноуборд. Супер покатался!»</p></blockquote>
+        <span class="rv-topic">Зима</span>
+      </figure>
+    </div>
+    </div>
+
+    <div class="check" data-check>
       <h3 class="h3">Перед выездом проверьте при нас</h3>
       <ul class="check-list">
-        <li>оба тормоза</li>
-        <li>все передачи</li>
-        <li>высоту седла</li>
-        <li>давление в шинах</li>
+        <li><button type="button" aria-pressed="false">Оба тормоза</button></li>
+        <li><button type="button" aria-pressed="false">Все передачи</button></li>
+        <li><button type="button" aria-pressed="false">Высоту седла</button></li>
+        <li><button type="button" aria-pressed="false">Давление в шинах</button></li>
       </ul>
-      <p class="check-foot">Что-то не так? Скажите сразу, подберём другой</p>
+      <p class="check-foot" aria-live="polite"><span data-check-wait>Что-то не так? Скажите сразу, подберём другой</span><span data-check-ok hidden>Всё проверили. Можно ехать</span></p>
     </div>
   </div>
 </section>
@@ -500,12 +583,12 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script defer src="js/data.js?v=1"></script>
-<script defer src="js/media.js?v=1"></script>
-<script defer src="js/season.js?v=1"></script>
-<script defer src="js/kit.js?v=1"></script>
-<script defer src="js/explode.js?v=1"></script>
-<script defer src="js/pump.js?v=1"></script>
-<script defer src="js/main.js?v=1"></script>
+<script defer src="js/data.js?v=2"></script>
+<script defer src="js/media.js?v=2"></script>
+<script defer src="js/season.js?v=2"></script>
+<script defer src="js/kit.js?v=2"></script>
+<script defer src="js/explode.js?v=2"></script>
+<script defer src="js/pump.js?v=2"></script>
+<script defer src="js/main.js?v=2"></script>
 </body>
 </html>

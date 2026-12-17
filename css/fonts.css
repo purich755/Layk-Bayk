@@ -1,4 +1,6 @@
 /* Google Fonts, сабсет под этот сайт: одно начертание — один файл */
-@font-face { font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/dela.woff2) format('woff2'); }
-@font-face { font-family: 'Commissioner'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/commissioner.woff2) format('woff2'); }
-@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(../assets/fonts/shantell.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 700 900; font-display: swap; src: url(../assets/fonts/sofia-xc.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: italic; font-weight: 800 900; font-display: swap; src: url(../assets/fonts/sofia-xc-i.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/sofia.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans Condensed'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(../assets/fonts/sofia-c.woff2) format('woff2'); }
+@font-face { font-family: 'LB Rub'; font-style: normal; font-weight: 400 900; font-display: swap; unicode-range: U+20BD; src: url(../assets/fonts/rub.woff2) format('woff2'); }
